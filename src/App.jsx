@@ -7,6 +7,7 @@ import { obtenerPlatos } from "./services/api";
 
 function App() {
   const [menu, setMenu] = useState(() => {
+    try {
     const menuGuardado = localStorage.getItem("menu");
 
     if (menuGuardado) {
@@ -14,6 +15,9 @@ function App() {
     }
 
     return [];
+  } catch (error) {
+      return [];
+    }
   });
 
   const [loading, setLoading] = useState(true);

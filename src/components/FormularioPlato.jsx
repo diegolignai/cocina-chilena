@@ -7,12 +7,19 @@ function FormularioPlato({ agregarPlato }) {
   const manejarSubmit = (e) => {
     e.preventDefault();
 
-    if (nombre.trim() === "" || precio.trim() === "") {
-      alert("Complete todos los campos.");
+    const precioNumero = Number(precio);
+
+    if (
+      nombre.trim() === "" ||
+      precio.trim() === "" ||
+      Number.isNaN(precioNumero) ||
+      precioNumero <= 0
+    ) {
+      alert("Complete todos los campos correctamente.");
       return;
     }
 
-    agregarPlato(nombre, Number(precio));
+    agregarPlato(nombre, precioNumero);
 
     setNombre("");
     setPrecio("");
