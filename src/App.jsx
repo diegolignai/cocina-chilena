@@ -8,14 +8,19 @@ import { obtenerPlatos } from "./services/api";
 function App() {
   const [menu, setMenu] = useState(() => {
     try {
-    const menuGuardado = localStorage.getItem("menu");
+      const menuGuardado = localStorage.getItem(
+        "cocina_chilena_menu"
+      );
 
-    if (menuGuardado) {
-      return JSON.parse(menuGuardado);
-    }
+      return menuGuardado
+        ? JSON.parse(menuGuardado)
+        : [];
+    } catch (error) {
+      console.error(
+        "Error cargando persistencia:",
+        error
+      );
 
-    return [];
-  } catch (error) {
       return [];
     }
   });
@@ -29,9 +34,12 @@ function App() {
       setError("");
 
       const platos = await obtenerPlatos();
+
       setMenu(platos);
+
     } catch (error) {
       setError("Error al cargar los platos.");
+
     } finally {
       setLoading(false);
     }
@@ -46,8 +54,12 @@ function App() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem("menu", JSON.stringify(menu));
+    localStorage.setItem(
+      "cocina_chilena_menu",
+      JSON.stringify(menu)
+    );
   }, [menu]);
+
 
   const agregarPlato = (nombre, precio) => {
     const nuevoPlato = {
@@ -58,12 +70,13 @@ function App() {
       disponible: true,
     };
 
-    const nuevoMenu = [...menu, nuevoPlato];
-    setMenu(nuevoMenu);
+    setMenu([...menu, nuevoPlato]);
   };
+
 
   const cambiarDisponibilidad = (id) => {
     const nuevoMenu = menu.map((plato) => {
+
       if (plato.idMeal === id) {
         return {
           ...plato,
@@ -77,17 +90,25 @@ function App() {
     setMenu(nuevoMenu);
   };
 
-  const editarPrecio = (id, precioNuevo) => {
-    if (precioNuevo === "" || Number(precioNuevo) < 0) {
+
+  const editarPrecio = (id, nuevoPrecio) => {
+    const precioNumero = Number(nuevoPrecio);
+
+    if (
+      nuevoPrecio === "" ||
+      Number.isNaN(precioNumero) ||
+      precioNumero < 0
+    ) {
       alert("Ingrese un precio válido.");
       return;
     }
 
     const nuevoMenu = menu.map((plato) => {
+
       if (plato.idMeal === id) {
         return {
           ...plato,
-          precio: Number(precioNuevo),
+          precio: precioNumero,
         };
       }
 
@@ -97,27 +118,39 @@ function App() {
     setMenu(nuevoMenu);
   };
 
+
   const eliminarPlato = (id) => {
-    const nuevoMenu = menu.filter((plato) => plato.idMeal !== id);
+    const nuevoMenu = menu.filter(
+      (plato) => plato.idMeal !== id
+    );
+
     setMenu(nuevoMenu);
   };
+
 
   return (
     <>
       <NavBar />
 
-      {loading && <p>Cargando platos...</p>}
+      {loading && (
+        <p>Cargando platos...</p>
+      )}
 
       {error && (
         <div>
           <p>{error}</p>
-          <button onClick={cargarPlatos}>Reintentar</button>
+
+          <button onClick={cargarPlatos}>
+            Reintentar
+          </button>
         </div>
       )}
 
       {!loading && !error && (
         <>
-          <FormularioPlato agregarPlato={agregarPlato} />
+          <FormularioPlato
+            agregarPlato={agregarPlato}
+          />
 
           <MenuPizarra
             menu={menu}
