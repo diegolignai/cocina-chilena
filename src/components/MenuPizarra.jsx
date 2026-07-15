@@ -7,7 +7,7 @@ function MenuPizarra({
   eliminarPlato,
 }) {
   return (
-    <section>
+    <section className="menu">
       {menu.map((plato) => (
         <PlatoCard
           key={plato.idMeal}

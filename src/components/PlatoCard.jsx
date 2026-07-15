@@ -15,19 +15,19 @@ function PlatoCard({
   };
 
   return (
-    <article>
+    <article className="card">
+
       {plato.strMealThumb && (
         <img
           src={plato.strMealThumb}
           alt={plato.strMeal}
-          width="200"
         />
       )}
 
       <h3>{plato.strMeal}</h3>
 
       {editando ? (
-        <>
+        <div className="edicion">
           <input
             type="number"
             value={precio}
@@ -37,7 +37,7 @@ function PlatoCard({
           <button onClick={guardarPrecio}>
             Guardar
           </button>
-        </>
+        </div>
       ) : (
         <>
           <p>Precio: ${plato.precio}</p>
@@ -52,19 +52,16 @@ function PlatoCard({
         Estado: {plato.disponible ? "Disponible" : "No disponible"}
       </p>
 
-      <button
-        onClick={() => cambiarDisponibilidad(plato.idMeal)}
-      >
+      <button onClick={() => cambiarDisponibilidad(plato.idMeal)}>
         {plato.disponible
           ? "Marcar no disponible"
           : "Marcar disponible"}
       </button>
 
-      <button
-        onClick={() => eliminarPlato(plato.idMeal)}
-      >
+      <button onClick={() => eliminarPlato(plato.idMeal)}>
         Eliminar
       </button>
+
     </article>
   );
 }

@@ -19,7 +19,9 @@ function FormularioPlato({ agregarPlato }) {
   };
 
   return (
-    <form onSubmit={manejarSubmit}>
+    <form className="formulario" onSubmit={manejarSubmit}>
+      <h3>Agregar plato</h3>
+
       <input
         type="text"
         placeholder="Nombre del plato"
